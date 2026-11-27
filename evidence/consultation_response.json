@@ -1,0 +1,122 @@
+{
+  "consultation_id": "dffc4d4c-47e9-4a0e-a186-e54b8ef06893",
+  "patient": {
+    "status": "ok",
+    "patient_id": "syn-001",
+    "display_name": "Ama Mensah",
+    "gender": "female",
+    "birth_date": "1988-04-12",
+    "conditions": [
+      "Hypertension"
+    ],
+    "allergies": [
+      "Penicillin"
+    ],
+    "medications": [
+      "Amlodipine"
+    ],
+    "detail": null,
+    "raw_resource": {
+      "resourceType": "Patient",
+      "id": "syn-001",
+      "name": [
+        {
+          "use": "official",
+          "family": "Mensah",
+          "given": [
+            "Ama"
+          ]
+        }
+      ],
+      "gender": "female",
+      "birthDate": "1988-04-12"
+    }
+  },
+  "extraction": {
+    "entities": [
+      {
+        "text": "chest pain",
+        "label": "SYMPTOM",
+        "negated": false,
+        "start": 36,
+        "end": 46
+      },
+      {
+        "text": "shortness of breath",
+        "label": "SYMPTOM",
+        "negated": false,
+        "start": 51,
+        "end": 70
+      },
+      {
+        "text": "amlodipine",
+        "label": "MEDICATION",
+        "negated": false,
+        "start": 118,
+        "end": 128
+      },
+      {
+        "text": "penicillin",
+        "label": "ALLERGY",
+        "negated": false,
+        "start": 142,
+        "end": 152
+      },
+      {
+        "text": "fever",
+        "label": "SYMPTOM",
+        "negated": true,
+        "start": 157,
+        "end": 162
+      },
+      {
+        "text": "BP",
+        "label": "VITAL",
+        "negated": false,
+        "start": 164,
+        "end": 166
+      }
+    ],
+    "symptoms": [
+      "chest pain",
+      "shortness of breath"
+    ],
+    "medications": [
+      "amlodipine"
+    ],
+    "allergies": [
+      "penicillin"
+    ],
+    "negated_findings": [
+      "fever"
+    ],
+    "durations": [],
+    "vitals_mentioned": [
+      "bp"
+    ]
+  },
+  "prompts": [
+    {
+      "rule_id": "RULE-SAFE-03",
+      "title": "Possible escalation red flag",
+      "rationale": "Note includes chest pain, shortness of breath. Consider urgent in-person assessment if severity or comorbidity warrants.",
+      "severity": "critical",
+      "source": "Ghana STG escalation theme / stg-prototype-1.0"
+    },
+    {
+      "rule_id": "RULE-INFO-01",
+      "title": "Antihypertensive therapy noted",
+      "rationale": "Amlodipine mentioned with hypertension on record. Confirm adherence and recent blood pressure reading.",
+      "severity": "info",
+      "source": "Ghana STG hypertension theme / stg-prototype-1.0"
+    },
+    {
+      "rule_id": "RULE-SAFE-02",
+      "title": "Fever negated in note",
+      "rationale": "NLP marked fever as negated (for example 'no fever'). Do not treat as positive fever without clinician confirmation.",
+      "severity": "info",
+      "source": "Negation / context handling / stg-prototype-1.0"
+    }
+  ],
+  "disclaimer": "Advisory decision support only. Outputs require clinician review and may be incomplete or incorrect."
+}

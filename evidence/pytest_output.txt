@@ -1,0 +1,35 @@
+/Users/eli/dev/pharstcare/Awuku/cdss-prototype/backend/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.3.4, pluggy-1.7.0 -- /Users/eli/dev/pharstcare/Awuku/cdss-prototype/backend/.venv/bin/python3.13
+cachedir: .pytest_cache
+rootdir: /Users/eli/dev/pharstcare/Awuku/cdss-prototype/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: asyncio-0.25.0, anyio-4.16.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=None
+collecting ... collected 13 items
+
+tests/test_api.py::test_consultation_endpoint_returns_extraction_and_prompts PASSED [  7%]
+tests/test_api.py::test_validation_rejects_empty_notes PASSED            [ 15%]
+tests/test_api.py::test_accept_modify_reject_audit_trail PASSED          [ 23%]
+tests/test_api.py::test_fhir_adapter_distinguishes_missing_patient PASSED [ 30%]
+tests/test_api.py::test_fhir_adapter_ok_patient_mapping PASSED           [ 38%]
+tests/test_api.py::test_embedded_fhir_patient_and_http_surface PASSED    [ 46%]
+tests/test_nlp.py::test_extracts_symptom_medication_and_duration PASSED  [ 53%]
+tests/test_nlp.py::test_negation_marks_fever_absent PASSED               [ 61%]
+tests/test_nlp.py::test_allergy_phrase_extraction PASSED                 [ 69%]
+tests/test_rules.py::test_missing_vitals_rule PASSED                     [ 76%]
+tests/test_rules.py::test_negated_fever_rule PASSED                      [ 84%]
+tests/test_rules.py::test_penicillin_allergy_conflict_rule PASSED        [ 92%]
+tests/test_rules.py::test_prompts_include_rationale_and_rule_id PASSED   [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/starlette/testclient.py:40
+  /Users/eli/dev/pharstcare/Awuku/cdss-prototype/backend/.venv/lib/python3.13/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 13 passed, 1 warning in 0.21s =========================

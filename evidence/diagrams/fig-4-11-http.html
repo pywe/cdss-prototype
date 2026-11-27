@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Figure 4.11 FHIR request and response</title>
+    <style>
+      body { margin:0; min-height:100vh; background:linear-gradient(180deg,#f4f7f5 0%,#e9eef2 100%);
+        font-family:'IBM Plex Sans','Segoe UI',sans-serif; color:#163028; }
+      main { max-width:920px; margin:0 auto; padding:28px 24px 40px; }
+      h1 { margin:0 0 8px; font-size:22px; font-weight:650; }
+      .sub { margin:0 0 18px; color:#5b6b63; font-size:14px; }
+      .status { display:inline-flex; margin-bottom:14px; padding:.35rem .7rem; border-radius:999px;
+        background:#e7f5ec; color:#1f6b45; font-size:13px; font-weight:600; }
+      .panel { background:#0f161d; color:#d5e1ee; border-radius:14px; padding:18px 18px 20px;
+        box-shadow:0 10px 28px rgba(22,48,40,.08); overflow:auto; }
+      .label { color:#8fb39d; font-size:12px; text-transform:uppercase; letter-spacing:.06em; margin:0 0 8px; }
+      pre { margin:0; white-space:pre-wrap; font:13px/1.45 ui-monospace,Menlo,monospace; }
+      .req { color:#9fd0ff; } .ok { color:#7ddea4; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Figure 4.11: FHIR request and response</h1>
+      <p class="sub">Actual local API call against the embedded FHIR R4 surface (no Docker).</p>
+      <div class="status">HTTP/1.1 200 OK · Patient/syn-001</div>
+      <div class="panel">
+        <div class="label">Request</div>
+        <pre class="req">GET /fhir/Patient/syn-001 HTTP/1.1
+Host: 127.0.0.1:8000
+Accept: application/fhir+json</pre>
+        <div class="label" style="margin-top:18px">Response</div>
+        <pre class="ok">HTTP/1.1 200 OK
+content-length: 146
+content-type: application/json
+
+{
+  "resourceType": "Patient",
+  "id": "syn-001",
+  "name": [
+    {
+      "use": "official",
+      "family": "Mensah",
+      "given": [
+        "Ama"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1988-04-12"
+}</pre>
+      </div>
+    </main>
+  </body>
+</html>

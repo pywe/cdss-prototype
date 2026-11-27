@@ -1,0 +1,24 @@
+<mxfile host="app.diagrams.net" modified="2026-11-27T08:15:00.000Z" agent="cdss-prototype" version="22.1.0">
+  <diagram id="Figure_4_4" name="Figure_4_4">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+<mxCell id="note" value="Rounded sequence overview for draw.io editing. Prefer fig-4-4-sequence.mmd / PNG for the thesis figure." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFF9E6;strokeColor=#C9A227;fontColor=#163028;align=left;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="40" y="20" width="520" height="70" as="geometry"/></mxCell>
+<mxCell id="p1" value="Clinician" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="40" y="120" width="100" height="40" as="geometry"/></mxCell>
+<mxCell id="p2" value="Interface" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="170" y="120" width="100" height="40" as="geometry"/></mxCell>
+<mxCell id="p3" value="FastAPI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="300" y="120" width="100" height="40" as="geometry"/></mxCell>
+<mxCell id="p4" value="FHIR store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="430" y="120" width="100" height="40" as="geometry"/></mxCell>
+<mxCell id="p5" value="NLP engine" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="560" y="120" width="100" height="40" as="geometry"/></mxCell>
+<mxCell id="p6" value="Rules engine" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="690" y="120" width="110" height="40" as="geometry"/></mxCell>
+<mxCell id="p7" value="Audit store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="830" y="120" width="100" height="40" as="geometry"/></mxCell>
+<mxCell id="m1" value="POST /consultations" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="p2" target="p3"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="m2" value="GET Patient/{id}" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="p3" target="p4"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="m3" value="extract_clinical_entities" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="p3" target="p5"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="m4" value="evaluate_rules" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="p3" target="p6"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="m5" value="POST /reviews" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="p2" target="p3"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="m6" value="Persist audit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="p3" target="p7"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

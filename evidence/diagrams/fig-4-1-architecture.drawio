@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" modified="2026-11-27T08:15:00.000Z" agent="cdss-prototype" version="22.1.0">
+  <diagram id="Figure_4_1" name="Figure_4_1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+<mxCell id="ui" value="1. Clinician interface" style="swimlane;startSize=28;fillColor=#F7FAF8;strokeColor=#9AA8A0;fontColor=#163028;fontStyle=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="320" height="180" as="geometry"/></mxCell>
+<mxCell id="a" value="Consultation form&amp;#xa;patient id + notes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="ui"><mxGeometry x="60" y="80" width="130" height="60" as="geometry"/></mxCell>
+<mxCell id="b" value="Prompt review&amp;#xa;accept / modify / reject" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="ui"><mxGeometry x="210" y="80" width="130" height="70" as="geometry"/></mxCell>
+<mxCell id="api" value="2. FastAPI backend" style="swimlane;startSize=28;fillColor=#F7FAF8;strokeColor=#9AA8A0;fontColor=#163028;fontStyle=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="400" y="40" width="260" height="180" as="geometry"/></mxCell>
+<mxCell id="c" value="Consultation API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="api"><mxGeometry x="430" y="80" width="200" height="50" as="geometry"/></mxCell>
+<mxCell id="d" value="Review API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="api"><mxGeometry x="430" y="145" width="200" height="50" as="geometry"/></mxCell>
+<mxCell id="mid" value="3. Decision support and interoperability" style="swimlane;startSize=28;fillColor=#F7FAF8;strokeColor=#9AA8A0;fontColor=#163028;fontStyle=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="40" y="260" width="620" height="200" as="geometry"/></mxCell>
+<mxCell id="e" value="NLP extraction + negation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="mid"><mxGeometry x="60" y="310" width="170" height="55" as="geometry"/></mxCell>
+<mxCell id="f" value="Clinical rules&amp;#xa;STG / EML themes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="mid"><mxGeometry x="250" y="310" width="160" height="55" as="geometry"/></mxCell>
+<mxCell id="g" value="FHIR adapter" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="mid"><mxGeometry x="430" y="310" width="100" height="55" as="geometry"/></mxCell>
+<mxCell id="h" value="Embedded FHIR R4 store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="mid"><mxGeometry x="545" y="310" width="100" height="55" as="geometry"/></mxCell>
+<mxCell id="aud" value="4. Review and audit" style="swimlane;startSize=28;fillColor=#F7FAF8;strokeColor=#9AA8A0;fontColor=#163028;fontStyle=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="700" y="40" width="240" height="180" as="geometry"/></mxCell>
+<mxCell id="i" value="SQLite audit trail&amp;#xa;action · rule_id · timestamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#2F6B4F;fontColor=#163028;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="aud"><mxGeometry x="720" y="90" width="200" height="70" as="geometry"/></mxCell>
+<mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="a" target="c"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="c" target="e"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="e" target="f"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="c" target="g"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="g" target="h"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="f" target="b"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="b" target="d"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3D5A4C;endArrow=block;endFill=1;" edge="1" parent="1" source="d" target="i"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

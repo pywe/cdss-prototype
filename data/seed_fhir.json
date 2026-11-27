@@ -1,0 +1,98 @@
+{
+  "patients": [
+    {
+      "id": "syn-001",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "syn-001",
+        "name": [{ "use": "official", "family": "Mensah", "given": ["Ama"] }],
+        "gender": "female",
+        "birthDate": "1988-04-12"
+      },
+      "conditions": [
+        {
+          "resourceType": "Condition",
+          "id": "cond-syn-001-htn",
+          "subject": { "reference": "Patient/syn-001" },
+          "code": {
+            "text": "Hypertension",
+            "coding": [{ "system": "http://snomed.info/sct", "code": "38341003", "display": "Hypertension" }]
+          },
+          "clinicalStatus": {
+            "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active" }]
+          }
+        }
+      ],
+      "allergies": [
+        {
+          "resourceType": "AllergyIntolerance",
+          "id": "alg-syn-001-pen",
+          "patient": { "reference": "Patient/syn-001" },
+          "code": {
+            "text": "Penicillin",
+            "coding": [{ "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "7980", "display": "Penicillin" }]
+          },
+          "clinicalStatus": {
+            "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical", "code": "active" }]
+          }
+        }
+      ],
+      "medications": [
+        {
+          "resourceType": "MedicationStatement",
+          "id": "med-syn-001-aml",
+          "status": "active",
+          "subject": { "reference": "Patient/syn-001" },
+          "medicationCodeableConcept": {
+            "text": "Amlodipine",
+            "coding": [{ "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "17767", "display": "Amlodipine" }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "syn-002",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "syn-002",
+        "name": [{ "use": "official", "family": "Owusu", "given": ["Kojo"] }],
+        "gender": "male",
+        "birthDate": "1995-11-03"
+      },
+      "conditions": [],
+      "allergies": [],
+      "medications": []
+    },
+    {
+      "id": "syn-003",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "syn-003",
+        "name": [{ "use": "official", "family": "Addo", "given": ["Efua"] }],
+        "gender": "female",
+        "birthDate": "1976-07-21"
+      },
+      "conditions": [
+        {
+          "resourceType": "Condition",
+          "id": "cond-syn-003-dm",
+          "subject": { "reference": "Patient/syn-003" },
+          "code": { "text": "Type 2 diabetes mellitus" },
+          "clinicalStatus": {
+            "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active" }]
+          }
+        }
+      ],
+      "allergies": [],
+      "medications": [
+        {
+          "resourceType": "MedicationStatement",
+          "id": "med-syn-003-met",
+          "status": "active",
+          "subject": { "reference": "Patient/syn-003" },
+          "medicationCodeableConcept": { "text": "Metformin" }
+        }
+      ]
+    }
+  ]
+}

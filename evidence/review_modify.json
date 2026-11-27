@@ -1,0 +1,9 @@
+{
+  "id": 16,
+  "consultation_id": "dffc4d4c-47e9-4a0e-a186-e54b8ef06893",
+  "prompt_rule_id": "RULE-INFO-01",
+  "action": "modify",
+  "modified_text": "Confirm amlodipine adherence and obtain a documented BP reading before refill advice.",
+  "clinician_note": null,
+  "timestamp": "2026-11-27T08:03:17.038517Z"
+}

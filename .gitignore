@@ -1,0 +1,13 @@
+backend/.venv/
+backend/.pytest_cache/
+backend/data/audit.db
+backend/data/*.db
+backend/**/__pycache__/
+frontend/node_modules/
+frontend/dist/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+

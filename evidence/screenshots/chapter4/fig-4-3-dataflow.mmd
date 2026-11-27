@@ -1,0 +1,12 @@
+flowchart TD
+  IN["Consultation input<br/>patient_id + free-text notes"] --> API["FastAPI consultation service"]
+  API --> FHIR_REQ["FHIR request<br/>Patient / Condition / AllergyIntolerance / MedicationStatement"]
+  FHIR_REQ --> FHIR_RES["FHIR response<br/>mapped clinical summary"]
+  FHIR_RES --> MERGE["Combine FHIR summary<br/>with consultation notes"]
+  IN --> NLP["NLP extraction<br/>entities + negation + durations"]
+  MERGE --> NLP
+  NLP --> RULES["Clinical rules engine<br/>missing info / safety / STG themes"]
+  RULES --> PROMPTS["Clinical prompts<br/>rule_id + rationale + severity"]
+  PROMPTS --> UI["Clinician review UI"]
+  UI --> ACT["Accept / modify / reject"]
+  ACT --> AUDIT["Audit store<br/>action + rule_id + timestamp"]

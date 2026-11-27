@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chapter 4 diagrams</title>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'
+      const diagrams = {
+        '4-1': {
+          title: 'Figure 4.1: System architecture of the prototype',
+          code: `flowchart TB
+  subgraph L1["1. Clinician interface"]
+    A["Consultation form<br/>patient id + notes"]
+    B["Prompt review<br/>accept / modify / reject"]
+  end
+  subgraph L2["2. FastAPI backend"]
+    C["Consultation API"]
+    D["Review API"]
+  end
+  subgraph L3["3. Decision support and interoperability"]
+    E["NLP extraction + negation"]
+    F["Clinical rules<br/>STG / EML themes"]
+    G["FHIR adapter"]
+    H["Embedded FHIR R4 store"]
+  end
+  subgraph L4["4. Review and audit"]
+    I["SQLite audit trail<br/>action · rule_id · timestamp"]
+  end
+  A --> C
+  C --> G
+  G <--> H
+  C --> E
+  E --> F
+  F --> B
+  B --> D
+  D --> I`,
+        },
+        '4-2': {
+          title: 'Figure 4.2: Use case diagram',
+          code: `flowchart TB
+  Clinician((Clinician))
+  FHIR[(External / embedded<br/>FHIR R4 server)]
+  UC1([Select synthetic patient])
+  UC2([Enter consultation notes])
+  UC3([Request decision support])
+  UC4([Review clinical prompts])
+  UC5([Accept prompt])
+  UC6([Modify prompt])
+  UC7([Reject prompt])
+  UC8([Record audit action])
+  UC9([Retrieve FHIR Patient<br/>and linked resources])
+  Clinician --> UC1
+  Clinician --> UC2
+  Clinician --> UC3
+  Clinician --> UC4
+  Clinician --> UC5
+  Clinician --> UC6
+  Clinician --> UC7
+  UC3 --> UC9
+  UC5 --> UC8
+  UC6 --> UC8
+  UC7 --> UC8
+  UC9 -.-> FHIR`,
+        },
+        '4-3': {
+          title: 'Figure 4.3: Data-flow diagram',
+          code: `flowchart TD
+  IN["Consultation input<br/>patient_id + free-text notes"] --> API["FastAPI consultation service"]
+  API --> FHIR_REQ["FHIR request<br/>Patient / Condition / AllergyIntolerance / MedicationStatement"]
+  FHIR_REQ --> FHIR_RES["FHIR response<br/>mapped clinical summary"]
+  FHIR_RES --> MERGE["Combine FHIR summary<br/>with consultation notes"]
+  IN --> NLP["NLP extraction<br/>entities + negation + durations"]
+  MERGE --> NLP
+  NLP --> RULES["Clinical rules engine<br/>missing info / safety / STG themes"]
+  RULES --> PROMPTS["Clinical prompts<br/>rule_id + rationale + severity"]
+  PROMPTS --> UI["Clinician review UI"]
+  UI --> ACT["Accept / modify / reject"]
+  ACT --> AUDIT["Audit store<br/>action + rule_id + timestamp"]`,
+        },
+        '4-4': {
+          title: 'Figure 4.4: Sequence diagram',
+          code: `sequenceDiagram
+  actor C as Clinician
+  participant UI as Interface
+  participant API as FastAPI
+  participant FHIR as FHIR store
+  participant NLP as NLP engine
+  participant Rules as Rules engine
+  participant Audit as Audit store
+  C->>UI: Enter patient id and notes
+  UI->>API: POST /consultations
+  API->>FHIR: GET Patient/{id} (+ linked resources)
+  FHIR-->>API: Patient summary / status
+  API->>NLP: extract_clinical_entities(notes)
+  NLP-->>API: Structured extraction
+  API->>Rules: evaluate_rules(extraction, patient, notes)
+  Rules-->>API: Clinical prompts
+  API-->>UI: ConsultationResponse
+  UI-->>C: Display prompts
+  C->>UI: Accept / modify / reject
+  UI->>API: POST /reviews
+  API->>Audit: Persist action, rule_id, timestamp
+  Audit-->>API: AuditRecord
+  API-->>UI: Saved review confirmation`,
+        },
+      }
+
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          primaryColor: '#e8f2ec',
+          primaryTextColor: '#163028',
+          primaryBorderColor: '#2f6b4f',
+          lineColor: '#3d5a4c',
+          secondaryColor: '#eef3f8',
+          tertiaryColor: '#f7faf8',
+          fontFamily: 'IBM Plex Sans, Segoe UI, sans-serif',
+          fontSize: '16px',
+        },
+        flowchart: { curve: 'basis', padding: 16 },
+        sequence: { actorMargin: 28, messageMargin: 40 },
+      })
+
+      const key = new URLSearchParams(location.search).get('fig') || '4-1'
+      const item = diagrams[key] || diagrams['4-1']
+      document.getElementById('caption').textContent = item.title
+      document.getElementById('diagram').textContent = item.code
+      await mermaid.run({ nodes: [document.getElementById('diagram')] })
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(180deg, #f4f7f5 0%, #e9eef2 100%);
+        font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+        color: #163028;
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 24px 40px;
+      }
+      h1 {
+        margin: 0 0 18px;
+        font-size: 22px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid #d5dde3;
+        border-radius: 14px;
+        padding: 22px 18px 10px;
+        box-shadow: 0 10px 28px rgba(22, 48, 40, 0.06);
+        overflow: auto;
+      }
+      .mermaid {
+        display: flex;
+        justify-content: center;
+      }
+      .note {
+        margin-top: 14px;
+        font-size: 13px;
+        color: #5b6b63;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="caption">Figure</h1>
+      <div class="panel">
+        <pre class="mermaid" id="diagram"></pre>
+      </div>
+      <p class="note">CDSS prototype · advisory only · no commercial LLM · FHIR R4 interoperability</p>
+    </main>
+  </body>
+</html>

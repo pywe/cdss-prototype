@@ -1,0 +1,1 @@
+{"resourceType":"Patient","id":"syn-001","name":[{"use":"official","family":"Mensah","given":["Ama"]}],"gender":"female","birthDate":"1988-04-12"}

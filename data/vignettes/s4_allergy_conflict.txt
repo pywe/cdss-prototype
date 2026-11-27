@@ -1,0 +1,3 @@
+Patient requesting antibiotics for sore throat. Notes mention amoxicillin.
+FHIR record lists penicillin allergy. No fever. Duration two days.
+No vitals captured in this note.

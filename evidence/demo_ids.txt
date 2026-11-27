@@ -1,0 +1,3 @@
+consultation_id=dffc4d4c-47e9-4a0e-a186-e54b8ef06893
+scenario=red-flag-chest-pain
+patient_id=syn-001

@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor C as Clinician
+  participant UI as Interface
+  participant API as FastAPI
+  participant FHIR as FHIR store
+  participant NLP as NLP engine
+  participant Rules as Rules engine
+  participant Audit as Audit store
+
+  C->>UI: Enter patient id and notes
+  UI->>API: POST /consultations
+  API->>FHIR: GET Patient/{id} (+ linked resources)
+  FHIR-->>API: Patient summary / status
+  API->>NLP: extract_clinical_entities(notes)
+  NLP-->>API: Structured extraction
+  API->>Rules: evaluate_rules(extraction, patient, notes)
+  Rules-->>API: Clinical prompts
+  API-->>UI: ConsultationResponse
+  UI-->>C: Display prompts
+  C->>UI: Accept / modify / reject
+  UI->>API: POST /reviews
+  API->>Audit: Persist action, rule_id, timestamp
+  Audit-->>API: AuditRecord
+  API-->>UI: Saved review confirmation

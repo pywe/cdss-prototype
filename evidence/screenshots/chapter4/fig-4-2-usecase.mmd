@@ -1,0 +1,27 @@
+flowchart TB
+  Clinician((Clinician))
+  FHIR[(External / embedded<br/>FHIR R4 server)]
+
+  UC1([Select synthetic patient])
+  UC2([Enter consultation notes])
+  UC3([Request decision support])
+  UC4([Review clinical prompts])
+  UC5([Accept prompt])
+  UC6([Modify prompt])
+  UC7([Reject prompt])
+  UC8([Record audit action])
+  UC9([Retrieve FHIR Patient<br/>and linked resources])
+
+  Clinician --> UC1
+  Clinician --> UC2
+  Clinician --> UC3
+  Clinician --> UC4
+  Clinician --> UC5
+  Clinician --> UC6
+  Clinician --> UC7
+
+  UC3 --> UC9
+  UC5 --> UC8
+  UC6 --> UC8
+  UC7 --> UC8
+  UC9 -.-> FHIR

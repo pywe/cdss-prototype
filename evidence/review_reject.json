@@ -1,0 +1,9 @@
+{
+  "id": 17,
+  "consultation_id": "dffc4d4c-47e9-4a0e-a186-e54b8ef06893",
+  "prompt_rule_id": "RULE-SAFE-02",
+  "action": "reject",
+  "modified_text": null,
+  "clinician_note": "Not applicable for this teleconsult context",
+  "timestamp": "2026-11-27T08:03:17.039544Z"
+}

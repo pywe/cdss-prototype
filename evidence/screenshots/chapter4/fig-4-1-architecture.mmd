@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph L1["1. Clinician interface"]
+    A["Consultation form<br/>patient id + notes"]
+    B["Prompt review<br/>accept / modify / reject"]
+  end
+  subgraph L2["2. FastAPI backend"]
+    C["Consultation API"]
+    D["Review API"]
+  end
+  subgraph L3["3. Decision support and interoperability"]
+    E["NLP extraction + negation"]
+    F["Clinical rules<br/>STG / EML themes"]
+    G["FHIR adapter"]
+    H["Embedded FHIR R4 store"]
+  end
+  subgraph L4["4. Review and audit"]
+    I["SQLite audit trail<br/>action · rule_id · timestamp"]
+  end
+  A --> C
+  C --> G
+  G <--> H
+  C --> E
+  E --> F
+  F --> B
+  B --> D
+  D --> I
